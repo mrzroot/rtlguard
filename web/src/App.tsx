@@ -91,7 +91,17 @@ function RtlguardLogo() {
 }
 
 export function App() {
-  const [lang, setLang] = useState<Lang>(() => (localStorage.getItem("rtlguard_lang") as Lang) || "fa");
+  const [lang, setLang] = useState<Lang>(() => {
+    const q = new URLSearchParams(window.location.search).get("lang");
+    if (q === "fa" || q === "en") return q;
+    const saved = localStorage.getItem("rtlguard_lang");
+    if (saved === "fa" || saved === "en") return saved;
+    return /^fa/i.test(navigator.language || "") ? "fa" : "en";
+  });
+  const [theme, setTheme] = useState<"auto" | "light" | "dark">(() => {
+    const t = localStorage.getItem("rtlguard_theme");
+    return t === "light" || t === "dark" || t === "auto" ? t : "auto";
+  });
   const [view, setView] = useState<"intro" | "app">("intro");
   const [simFixed, setSimFixed] = useState(false);
   const [findings, setFindings] = useState<FindingItem[]>(SAMPLE_FINDINGS);
@@ -104,6 +114,11 @@ export function App() {
     document.documentElement.dir = lang === "fa" ? "rtl" : "ltr";
     localStorage.setItem("rtlguard_lang", lang);
   }, [lang]);
+
+  useEffect(() => {
+    document.documentElement.setAttribute("data-theme", theme);
+    localStorage.setItem("rtlguard_theme", theme);
+  }, [theme]);
 
   const handleFileUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
@@ -141,6 +156,9 @@ export function App() {
           <a className="rg-btn" href="https://github.com/mrzroot/rtlguard" target="_blank" rel="noreferrer">
             GitHub
           </a>
+          <button className="rg-btn" onClick={() => setTheme(theme === "auto" ? "light" : theme === "light" ? "dark" : "auto")} aria-label="Toggle theme">
+            {theme}
+          </button>
           <button className="rg-btn" dir="auto" onClick={() => setLang(lang === "fa" ? "en" : "fa")} aria-label="Toggle language">
             <Languages size={16} /> <bdi dir="auto">{lang === "fa" ? "English" : "فارسی"}</bdi>
           </button>
