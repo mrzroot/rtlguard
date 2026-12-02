@@ -12,8 +12,9 @@ jobs:
         with:
           node-version: "22"
       - run: npm ci
-      - run: npx playwright install chromium
-      - run: npx rtlguard scan --config rtlguard.config.ts
+      - run: npx playwright install --with-deps chromium
+      - run: npm run build
+      - run: node examples/pr-smoke.mjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:

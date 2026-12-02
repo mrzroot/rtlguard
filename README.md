@@ -1,5 +1,7 @@
 # RTLGUARD — Your RTL Interface. Tested Before Every Release.
 
+[Project showcase](https://mrzroot.github.io/rtlguard/?lang=en)
+
 [فارسی (Persian README)](./README.fa.md)
 
 RTLGUARD is an automated browser-testing framework built with TypeScript, Playwright, PostCSS, `pixelmatch`, and `axe-core` that opens real web pages in Chromium to detect Persian & RTL visual, layout, bidi, and typography defects.

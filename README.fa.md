@@ -1,5 +1,7 @@
 # RTLGUARD (گارد راست‌به‌چپ) — رابط راست‌به‌چپ شما؛ آزمایش‌شده پیش از هر انتشار
 
+[صفحهٔ معرفی پروژه](https://mrzroot.github.io/rtlguard/?lang=fa)
+
 [English README](./README.md)
 
 **RTLGUARD** یک چارچوب تست خودکار مرورگر (بر پایهٔ TypeScript و Playwright) است که صفحات واقعی وب را در Chromium باز کرده و ایرادات رابط فارسی و راست‌به‌چپ را پیش از انتشار کشف می‌کند.
