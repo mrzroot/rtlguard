@@ -1,0 +1,216 @@
+@import "@fontsource/vazirmatn/400.css";
+@import "@fontsource/vazirmatn/600.css";
+@import "@fontsource/vazirmatn/700.css";
+
+:root {
+  --bg: #f1f6fb;
+  --surface: #ffffff;
+  --surface-2: #e6eff8;
+  --grid-line: rgba(2, 132, 199, 0.08);
+  --border: #c4d7eb;
+  --text: #0f172a;
+  --muted: #475569;
+  --cyan: #0284c7;
+  --crimson: #e11d48;
+  --amber: #d97706;
+  --emerald: #059669;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--bg);
+  background-image:
+    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+  background-size: 28px 28px;
+  color: var(--text);
+  font-family: "Vazirmatn", system-ui, -apple-system, sans-serif;
+  line-height: 1.75;
+  min-height: 100vh;
+}
+
+code, pre, .mono {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+
+.rg-shell {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 0 20px 64px;
+}
+
+.rg-nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px;
+  padding: 18px 0;
+  border-bottom: 2px solid var(--border);
+}
+
+.rg-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-weight: 700;
+  font-size: 1.15rem;
+}
+
+.rg-btn {
+  border: 1.5px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  padding: 8px 14px;
+  border-radius: 9px;
+  font-family: inherit;
+  font-size: 0.9rem;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  text-decoration: none;
+}
+
+.rg-btn-primary {
+  background: var(--cyan);
+  border-color: var(--cyan);
+  color: #fff;
+  font-weight: 600;
+}
+
+.rg-btn-danger {
+  background: rgba(225, 29, 72, 0.1);
+  border-color: rgba(225, 29, 72, 0.45);
+  color: var(--crimson);
+  font-weight: 600;
+}
+
+.rg-btn-ok {
+  background: rgba(5, 150, 105, 0.1);
+  border-color: rgba(5, 150, 105, 0.45);
+  color: var(--emerald);
+  font-weight: 600;
+}
+
+.rg-hero {
+  display: grid;
+  grid-template-columns: 1fr 1.08fr;
+  gap: 28px;
+  padding: 38px 0;
+  align-items: center;
+}
+
+@media (max-width: 920px) {
+  .rg-hero {
+    grid-template-columns: 1fr;
+  }
+}
+
+.rg-card {
+  background: var(--surface);
+  border: 1.5px solid var(--border);
+  border-radius: 14px;
+  padding: 20px;
+}
+
+.rg-viewport-frame {
+  border: 2px solid var(--cyan);
+  border-radius: 12px;
+  overflow: hidden;
+  background: #fff;
+}
+
+.rg-viewport-bar {
+  background: #0f172a;
+  color: #e2e8f0;
+  padding: 8px 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.78rem;
+}
+
+.defect-box {
+  border: 2px dashed var(--crimson);
+  background: rgba(225, 29, 72, 0.06);
+  border-radius: 8px;
+  padding: 10px;
+  position: relative;
+}
+
+.clean-box {
+  border: 2px solid var(--emerald);
+  background: rgba(5, 150, 105, 0.05);
+  border-radius: 8px;
+  padding: 10px;
+}
+
+.grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.grid-4 {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+}
+
+@media (max-width: 900px) {
+  .grid-2, .grid-4 {
+    grid-template-columns: 1fr;
+  }
+}
+
+.sev {
+  display: inline-block;
+  padding: 2px 9px;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.sev-error { background: #fee2e2; color: #be123c; }
+.sev-warning { background: #fef3c7; color: #b45309; }
+.sev-info { background: #e0f2fe; color: #0369a1; }
+
+.rg-table-wrap {
+  overflow-x: auto;
+  border: 1.5px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface);
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.86rem;
+}
+
+th, td {
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--border);
+  text-align: start;
+}
+
+th {
+  background: var(--surface-2);
+}
+
+pre.code-block {
+  background: #0b1420;
+  color: #bae6fd;
+  padding: 14px;
+  border-radius: 12px;
+  overflow-x: auto;
+  font-size: 0.83rem;
+}

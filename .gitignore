@@ -1,0 +1,25 @@
+# Node / TypeScript
+node_modules/
+dist/
+web/node_modules/
+web/dist/
+*.tsbuildinfo
+
+# Test & scan outputs
+.rtlguard/
+rtlguard-report/
+test-results/
+playwright-report/
+*.db
+*.sqlite
+
+# Environment & secrets
+.env
+.env.*
+!.env.example
+
+# IDE / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
