@@ -222,16 +222,19 @@ export function App() {
             <h2 style={{ marginTop: 0, display: "flex", alignItems: "center", gap: 8 }}>
               <Terminal size={19} /> {t.installTitle}
             </h2>
+            <p><a href="https://github.com/mrzroot/rtlguard/blob/main/docs/USER_GUIDE.md">{lang === "fa" ? "راهنمای کار با CLI و Playwright" : "CLI and Playwright user guide"}</a></p>
             <pre className="code-block" tabIndex={0} aria-label={t.installTitle}>
-{`npx rtlguard init
-npx rtlguard scan --url http://localhost:3000 --locales fa,en --viewports mobile,desktop
-npx rtlguard baseline update
-npx rtlguard compare
-npx rtlguard report --format html
+{`git clone https://github.com/mrzroot/rtlguard.git
+cd rtlguard
+npm ci
+npm run build
+npx playwright install chromium
 
-# In Playwright test suites:
-import { assertRtlGuard } from "rtlguard/playwright";
-await assertRtlGuard(page, { locale: "fa", viewport: "mobile" });`}
+node dist/cli.js init
+node dist/cli.js scan --url http://localhost:3000 --locales fa,en --viewports mobile,desktop
+node dist/cli.js baseline update --url http://localhost:3000
+node dist/cli.js compare --url http://localhost:3000
+node dist/cli.js report --format html`}
             </pre>
           </section>
         </>
