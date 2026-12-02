@@ -1,14 +1,15 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import {
   Eye,
   FileJson,
-  Languages,
   ScanSearch,
   ShieldCheck,
   Terminal,
 } from "lucide-react";
 import { dict, Lang } from "./i18n";
 import { InspectionLab } from "./InspectionLab";
+import { RtlLaserCanvas } from "./RtlLaserCanvas";
+import { ThemeToggle, applyThemeAttributes, type ThemeMode } from "./ThemeToggle";
 
 interface FindingItem {
   ruleId: string;
@@ -107,10 +108,14 @@ export function App() {
     if (saved === "fa" || saved === "en") return saved;
     return /^fa/i.test(navigator.language || "") ? "fa" : "en";
   });
-  const [theme, setTheme] = useState<"auto" | "light" | "dark">(() => {
-    const value = document.documentElement.dataset.theme;
-    return value === "light" || value === "dark" ? value : "auto";
+  const [theme, setTheme] = useState<ThemeMode>(() => {
+    try {
+      const m = localStorage.getItem("mrz-theme");
+      if (m === "light" || m === "dark") return m;
+    } catch { /* browser storage unavailable */ }
+    return "auto";
   });
+  const heroHostRef = useRef<HTMLElement | null>(null);
   const [view, setView] = useState<"intro" | "app">("intro");
   const [findings, setFindings] = useState<FindingItem[]>(SAMPLE_FINDINGS);
   const [catFilter, setCatFilter] = useState<string>("all");
@@ -131,7 +136,7 @@ export function App() {
   }, [lang]);
 
   useEffect(() => {
-    document.documentElement.setAttribute("data-theme", theme);
+    applyThemeAttributes(theme);
     try { localStorage.setItem("mrz-theme", theme === "auto" ? "system" : theme); } catch { /* browser storage unavailable */ }
   }, [theme]);
 
@@ -168,40 +173,56 @@ export function App() {
             <div style={{ fontSize: "0.75rem", color: "var(--muted)", fontWeight: 400 }}>{t.tagline}</div>
           </div>
         </div>
-        <div style={{ display: "flex", flexWrap: "wrap", gap: 8 }}>
+        <div className="rg-nav-actions">
           <button className={`rg-btn ${view === "intro" ? "rg-btn-primary" : ""}`} onClick={() => setView("intro")}>
             <Eye size={16} /> {t.navIntro}
           </button>
           <button className={`rg-btn ${view === "app" ? "rg-btn-primary" : ""}`} onClick={() => setView("app")}>
             <ScanSearch size={16} /> {t.navApp}
           </button>
-          <a className="rg-btn" href="https://github.com/mrzroot/rtlguard" target="_blank" rel="noreferrer">
-            GitHub
+          <ThemeToggle lang={lang} mode={theme} onChange={setTheme} />
+          <button
+            type="button"
+            className="mrz-lang-pill"
+            dir="ltr"
+            onClick={() => setLang(lang === "fa" ? "en" : "fa")}
+            aria-label={lang === "fa" ? "Switch language to English" : "تغییر زبان به فارسی"}
+          >
+            <span className={lang === "fa" ? "on" : ""}>فا</span>
+            <span className={lang === "en" ? "on" : ""}>EN</span>
+          </button>
+          <a className="rg-btn rg-gh" href="https://github.com/mrzroot/rtlguard" target="_blank" rel="noreferrer" aria-label="GitHub repository">
+            <svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true">
+              <path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z" />
+            </svg>
+            <span>GitHub</span>
           </a>
-          <button className="rg-btn" onClick={() => setTheme(theme === "auto" ? "light" : theme === "light" ? "dark" : "auto")} aria-label={lang === "fa" ? "تغییر پوسته" : "Toggle theme"}>
-            {lang === "fa" ? { auto: "سیستم", light: "روشن", dark: "تیره" }[theme] : { auto: "System", light: "Light", dark: "Dark" }[theme]}
-          </button>
-          <button className="rg-btn" dir="auto" onClick={() => setLang(lang === "fa" ? "en" : "fa")} aria-label={lang === "fa" ? "تغییر زبان به انگلیسی" : "Switch language to Persian"}>
-            <Languages size={16} /> <bdi dir="auto">{lang === "fa" ? "English" : "فارسی"}</bdi>
-          </button>
         </div>
       </nav>
 
       {view === "intro" ? (
         <>
-          <section className="rg-hero">
-            <div>
-              <span className="sev sev-info" style={{ fontSize: "0.82rem", padding: "4px 12px" }}>{t.heroBadge}</span>
-              <h1 style={{ fontSize: "clamp(1.85rem, 3.4vw, 2.65rem)", lineHeight: 1.35, margin: "14px 0" }}>
-                {t.heroTitle}
-              </h1>
-              <p style={{ color: "var(--muted)", fontSize: "1.02rem", marginBottom: 20 }}>{t.heroDesc}</p>
-              <button className="rg-btn rg-btn-primary" onClick={() => setView("app")}>
-                <ScanSearch size={16} /> {t.openInspector}
-              </button>
+          <section className="rg-hero-stage" ref={heroHostRef}>
+            <RtlLaserCanvas hostRef={heroHostRef} />
+            <div className="rg-hero">
+              <div>
+                <span className="sev sev-info" style={{ fontSize: "0.82rem", padding: "4px 12px" }}>{t.heroBadge}</span>
+                <h1 style={{ fontSize: "clamp(1.85rem, 3.4vw, 2.65rem)", lineHeight: 1.35, margin: "14px 0" }}>
+                  {t.heroTitle}
+                </h1>
+                <p style={{ color: "var(--muted)", fontSize: "1.02rem", marginBottom: 20 }}>{t.heroDesc}</p>
+                <div style={{ display: "flex", flexWrap: "wrap", gap: 10 }}>
+                  <button className="rg-btn rg-btn-primary" onClick={() => setView("app")}>
+                    <ScanSearch size={16} /> {t.openInspector}
+                  </button>
+                </div>
+                <p style={{ marginTop: 12, fontSize: "0.84rem", color: "var(--muted)" }}>
+                  {lang === "fa"
+                    ? "برای ارسال موج اسکن لیزری متروپلوژی RTL روی پس‌زمینه کلیک کنید."
+                    : "Click anywhere in the backdrop to fire a live RTL metrology scan wave."}
+                </p>
+              </div>
             </div>
-
-
           </section>
 
           <InspectionLab lang={lang} />

@@ -1,8 +1,15 @@
+<p align="center"><img src=".github/assets/banner.svg" alt="RTLGUARD (گارد راست‌به‌چپ) — موتور خودکار کیفیت وب فارسی" width="100%"></p>
+
+<p align="center">
+  <a href="LICENSE"><img alt="مجوز Apache-2.0" src="https://img.shields.io/github/license/mrzroot/rtlguard?style=flat-square"></a>
+  <img alt="TypeScript و Playwright" src="https://img.shields.io/badge/Playwright-PostCSS%20%2B%20axe--core-0284c7?style=flat-square">
+  <img alt="گزارش HTML و SARIF" src="https://img.shields.io/badge/reports-HTML%20%7C%20JSON%20%7C%20SARIF-059669?style=flat-square">
+  <a href="https://github.com/mrzroot/rtlguard/commits"><img alt="آخرین کمیت" src="https://img.shields.io/github/last-commit/mrzroot/rtlguard?style=flat-square"></a>
+</p>
+
+<p align="center"><a href="https://mrzroot.github.io/rtlguard/?lang=fa">سایت و آزمایشگاه بازبینی</a> · <a href="README.md">English README</a> · <a href="CHANGELOG.md">تغییرات</a> · <a href="CONTRIBUTING.md">مشارکت</a></p>
+
 # RTLGUARD (گارد راست‌به‌چپ) — رابط راست‌به‌چپ شما؛ آزمایش‌شده پیش از هر انتشار
-
-[صفحهٔ معرفی پروژه](https://mrzroot.github.io/rtlguard/?lang=fa)
-
-[English README](./README.md)
 
 **RTLGUARD** یک چارچوب تست خودکار مرورگر (بر پایهٔ TypeScript و Playwright) است که صفحات واقعی وب را در Chromium باز کرده و ایرادات رابط فارسی و راست‌به‌چپ را پیش از انتشار کشف می‌کند.
 

@@ -1,8 +1,15 @@
+<p align="center"><img src=".github/assets/banner.svg" alt="RTLGUARD — Automated Persian &amp; RTL Web Quality Engine" width="100%"></p>
+
+<p align="center">
+  <a href="LICENSE"><img alt="License Apache-2.0" src="https://img.shields.io/github/license/mrzroot/rtlguard?style=flat-square"></a>
+  <img alt="TypeScript &amp; Playwright" src="https://img.shields.io/badge/Playwright-PostCSS%20%2B%20axe--core-0284c7?style=flat-square">
+  <img alt="Outputs HTML · JSON · SARIF" src="https://img.shields.io/badge/reports-HTML%20%7C%20JSON%20%7C%20SARIF-059669?style=flat-square">
+  <a href="https://github.com/mrzroot/rtlguard/commits"><img alt="Last commit" src="https://img.shields.io/github/last-commit/mrzroot/rtlguard?style=flat-square"></a>
+</p>
+
+<p align="center"><a href="https://mrzroot.github.io/rtlguard/?lang=en">Website &amp; Inspector</a> · <a href="https://mrzroot.github.io/rtlguard/?lang=fa">سایت فارسی</a> · <a href="README.fa.md">فارسی</a> · <a href="CHANGELOG.md">Changelog</a> · <a href="CONTRIBUTING.md">Contributing</a></p>
+
 # RTLGUARD — Your RTL Interface. Tested Before Every Release.
-
-[Project showcase](https://mrzroot.github.io/rtlguard/?lang=en)
-
-[فارسی (Persian README)](./README.fa.md)
 
 RTLGUARD is an automated browser-testing framework built with TypeScript, Playwright, PostCSS, `pixelmatch`, and `axe-core` that opens real web pages in Chromium to detect Persian & RTL visual, layout, bidi, and typography defects.
 
