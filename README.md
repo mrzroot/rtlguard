@@ -1,4 +1,4 @@
-<p align="center"><img src=".github/assets/banner.svg" alt="RTLGUARD — Automated Persian &amp; RTL Web Quality Engine" width="100%"></p>
+<p align="center"><a href="https://mrzroot.github.io/rtlguard/"><picture><source media="(prefers-color-scheme: dark)" srcset=".github/assets/mrz-banner-dark.svg"><img src=".github/assets/mrz-banner-light.svg" alt="RTLGUARD — Automated Persian &amp; RTL Web Quality Engine" width="100%"></picture></a></p>
 
 <p align="center">
   <a href="LICENSE"><img alt="License Apache-2.0" src="https://img.shields.io/github/license/mrzroot/rtlguard?style=flat-square"></a>
