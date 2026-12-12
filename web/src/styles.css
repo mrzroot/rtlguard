@@ -17,6 +17,7 @@
 }
 
 @media (prefers-color-scheme: dark) {
+  :root[data-theme="auto"] .rg-btn-primary { color: #06131f; }
   :root[data-theme="auto"] {
     --bg: #07131f;
     --surface: #0d1d2f;
@@ -214,8 +215,8 @@ canvas { direction: ltr; }
 }
 
 .rg-btn-primary {
-  background: #075981;
-  border-color: #075981;
+  background: var(--cyan);
+  border-color: var(--cyan);
   color: #fff;
   font-weight: 600;
 }

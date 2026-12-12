@@ -201,7 +201,7 @@ export function App() {
       </nav>
 
       {view === "intro" ? (
-        <>
+        <main>
           <section className="rg-hero-stage" ref={heroHostRef}>
             <RtlLaserCanvas hostRef={heroHostRef} />
             <div className="rg-hero">
@@ -232,7 +232,7 @@ export function App() {
             <div className="grid-4">
               {t.engines.map((eng) => (
                 <div className="rg-card" key={eng.title}>
-                  <h4 style={{ marginTop: 0, color: "var(--cyan)" }}>{eng.title}</h4>
+                  <h3 style={{ marginTop: 0, fontSize: "1rem", color: "var(--cyan)" }}>{eng.title}</h3>
                   <p style={{ margin: 0, fontSize: "0.88rem", color: "var(--muted)" }}>{eng.desc}</p>
                 </div>
               ))}
@@ -258,7 +258,7 @@ node dist/cli.js compare --url http://localhost:3000
 node dist/cli.js report --format html`}
             </pre>
           </section>
-        </>
+        </main>
       ) : (
         <main style={{ paddingTop: 24 }}>
           <div style={{ display: "flex", flexWrap: "wrap", justifyContent: "space-between", alignItems: "center", gap: 12, marginBottom: 18 }}>
